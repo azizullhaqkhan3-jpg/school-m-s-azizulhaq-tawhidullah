@@ -1,0 +1,2 @@
+GET http://localhost:5000/api/subjects
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w

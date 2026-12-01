@@ -1,0 +1,350 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum AttendanceStatus {
+  NOT_MARKED
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum FeeStatus {
+  PENDING
+  PARTIAL
+  PAID
+  OVERDUE
+}
+
+enum HomeworkStatus {
+  PENDING
+  SUBMITTED
+  LATE
+  GRADED
+}
+
+enum ResultStatus {
+  PRESENT
+  NOT_TAKEN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(STUDENT)
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student          Student?
+  teacher          Teacher?
+  sentMessages     ChatMessage[]   @relation("SentMessages")
+  receivedMessages ChatMessage[]   @relation("ReceivedMessages")
+
+  @@map("users")
+}
+
+model ChatMessage {
+  id          Int      @id @default(autoincrement())
+  senderId    Int
+  recipientId Int
+  isGroup     Boolean  @default(false)
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sender    User @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient User @relation("ReceivedMessages", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@index([senderId, recipientId])
+  @@index([recipientId, senderId])
+  @@map("chat_messages")
+}
+
+model Student {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  rollNumber  String   @unique
+  dateOfBirth DateTime?
+  gender      Gender?
+  parentName  String?
+  parentPhone String?
+  address     String?
+
+  classId     Int?
+  sectionId   Int?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  class                SchoolClass?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  section              Section?              @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+
+  attendances          Attendance[]
+  results              Result[]
+  fees                 Fee[]
+  homeworkSubmissions  HomeworkSubmission[]
+
+  @@index([classId])
+  @@index([sectionId])
+  @@map("students")
+}
+
+model Teacher {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @unique
+  qualification String?
+  experience    Int?
+  address       String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjects      Subject[]
+  onlineClasses OnlineClass[]
+  homeworks     Homework[]
+
+  @@map("teachers")
+}
+
+model SchoolClass {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sections          Section[]
+  students          Student[]
+  subjects          Subject[]
+  exams             Exam[]
+  onlineClasses     OnlineClass[]
+  homeworks         Homework[]
+  calendarEvents    SchoolCalendarEvent[]
+
+  @@unique([name])
+  @@map("classes")
+}
+
+model SchoolCalendarEvent {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  eventDate   DateTime
+  eventType   String   @default("EVENT")
+  classId     Int?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  class       SchoolClass? @relation(fields: [classId], references: [id], onDelete: SetNull)
+
+  @@index([eventDate])
+  @@index([classId])
+  @@map("school_calendar_events")
+}
+
+model SchoolAnnouncement {
+  id          Int      @id @default(autoincrement())
+  title       String
+  message     String
+  audience    String   @default("ALL")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([audience])
+  @@map("school_announcements")
+}
+
+model Homework {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  instructions String?
+  dueDate     DateTime
+  classId     Int?
+  teacherId   Int?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  class       SchoolClass?          @relation(fields: [classId], references: [id], onDelete: SetNull)
+  teacher     Teacher?              @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  submissions HomeworkSubmission[]
+
+  @@index([classId])
+  @@index([teacherId])
+  @@map("homework")
+}
+
+model OnlineClass {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  meetingLink String?
+  classId     Int?
+  teacherId   Int?
+  startTime   DateTime
+  endTime     DateTime
+  status      String   @default("SCHEDULED")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  class   SchoolClass? @relation(fields: [classId], references: [id], onDelete: SetNull)
+  teacher Teacher?     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+
+  @@index([classId])
+  @@index([teacherId])
+  @@map("online_classes")
+}
+
+model Section {
+  id        Int      @id @default(autoincrement())
+  name      String
+  classId   Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  students  Student[]
+
+  @@unique([name, classId])
+  @@map("sections")
+}
+
+model Subject {
+  id        Int      @id @default(autoincrement())
+  name      String
+  code      String   @unique
+  classId   Int
+  teacherId Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacher   Teacher?    @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+
+  results   Result[]
+
+  @@map("subjects")
+}
+
+model Attendance {
+  id        Int              @id @default(autoincrement())
+  studentId Int
+  date      DateTime
+  status    AttendanceStatus
+  note      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, date])
+  @@index([date])
+  @@map("attendance")
+}
+
+model Exam {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  examDate    DateTime
+  totalMarks  Int      @default(100)
+  classId     Int
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  class       SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  results     Result[]
+
+  @@map("exams")
+}
+
+model Result {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  examId    Int
+  subjectId Int
+  marks     Float
+  grade     String?
+  status    ResultStatus @default(PRESENT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, examId, subjectId])
+  @@map("results")
+}
+
+model Fee {
+  id          Int       @id @default(autoincrement())
+  studentId   Int
+  feeType     String
+  amount      Float
+  paidAmount  Float     @default(0)
+  dueDate     DateTime
+  status      FeeStatus @default(PENDING)
+  description String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([status])
+  @@map("fees")
+}
+
+model HomeworkSubmission {
+  id          Int           @id @default(autoincrement())
+  homeworkId  Int
+  studentId   Int
+  content     String?
+  fileUrl     String?
+  notes       String?
+  status      HomeworkStatus @default(PENDING)
+  submittedAt DateTime?
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  homework    Homework      @relation(fields: [homeworkId], references: [id], onDelete: Cascade)
+  student     Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([homeworkId, studentId])
+  @@index([homeworkId])
+  @@index([studentId])
+  @@map("homework_submissions")
+}

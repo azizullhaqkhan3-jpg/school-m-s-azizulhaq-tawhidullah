@@ -1,0 +1,31 @@
+### Health Check
+GET http://localhost:5000/api/health
+
+### Register Admin
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "School Admin",
+  "email": "admin@school.com",
+  "password": "admin123",
+  "role": "ADMIN",
+  "phone": "0700000000"
+}
+
+###
+
+### Login Admin
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@school.com",
+  "password": "admin123"
+}
+
+###
+
+### Get Current User
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MjAwMTA0LCJleHAiOjE3ODc4MDQ5MDR9.hIDZhZhzgn0nLWNNQWGXfaaUOZuhDowHA0h-uAj_cdc

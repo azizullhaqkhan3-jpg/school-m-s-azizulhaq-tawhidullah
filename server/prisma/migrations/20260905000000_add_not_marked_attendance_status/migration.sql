@@ -1,0 +1,2 @@
+ALTER TABLE `attendance`
+  MODIFY `status` ENUM('NOT_MARKED', 'PRESENT', 'ABSENT', 'LATE', 'EXCUSED') NOT NULL;
