@@ -1,0 +1,129 @@
+### Get all teachers
+GET http://localhost:5000/api/teachers
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+
+### Get All Exams
+GET http://localhost:5000/api/exams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+
+### Create Class
+POST http://localhost:5000/api/classes
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Class 10",
+  "description": "Grade 10 students"
+}
+
+### Create Section
+POST http://localhost:5000/api/classes/1/sections
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "A"
+}
+
+### Create Section
+POST http://localhost:5000/api/classes/1/sections
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "B"
+}
+
+
+### Create Subject
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Mathematics",
+  "code": "MATH10",
+  "classId": 1
+}
+
+### English
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "English",
+  "code": "ENG10",
+  "classId": 1
+}
+
+### Physics
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Physics",
+  "code": "PHY10",
+  "classId": 1
+}
+
+### Chemistry
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Chemistry",
+  "code": "CHEM10",
+  "classId": 1
+}
+
+### Computer Science
+POST http://localhost:5000/api/subjects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Computer Science",
+  "code": "CS10",
+  "classId": 1
+}
+
+
+### Create Exam
+POST http://localhost:5000/api/exams
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Mid Term Examination",
+  "description": "Class 10 Mid Term Examination",
+  "examDate": "2026-09-15",
+  "totalMarks": 100,
+  "classId": 1
+}
+
+### Create Student
+POST http://localhost:5000/api/students
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzg3MzkzMTU3LCJleHAiOjE3ODc5OTc5NTd9.ww1K-3WT_-_XLlUFkMePXRG-fEF7OkfcfWpsINebk3w
+
+{
+  "name": "Ahmad Khan",
+  "email": "ahmad@school.com",
+  "password": "Student123",
+  "phone": "0700000001",
+  "rollNumber": "1001",
+  "classId": 1,
+  "sectionId": 1,
+  "dateOfBirth": "2010-05-15",
+  "gender": "MALE",
+  "parentName": "Mohammad Khan",
+  "parentPhone": "0700000002",
+  "address": "Kabul"
+}
+
+
